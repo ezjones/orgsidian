@@ -20,15 +20,17 @@
 - **Renamed 2026-12-10:** the product is Org Mode Zero ("Same taste, zero Emacs"; a soda parody the user chose).
   Repo `ezjones/org-mode-zero`, binary `orgzero` / `orgzero-cli`, app data folder `orgzero/` (renamed once from
   `orgsidian/` or `emacsnext/`). Naming notes and the original images are local only, in `.superpowers/`.
-- **Released:** v0.1.1 (pre-release, 2026-12-10) is published: Windows zip and Linux tarball from
-  `tools/release.sh`, plus `orgzero-0.1.1-linux-x64.AppImage` and `orgzero-0.1.1-macos-arm64.dmg`, which are built
-  by hand-started GitHub workflows (`linux-appimage`, `macos-build`), downloaded, checked for build-machine paths
-  and attached with `gh release upload`; `SHA256SUMS` lists all four. v0.1.0 stays up.
-- **Not done:** v0.1.1's AppImage and dmg carry `licenses/` but not `THIRD-PARTY-LICENSES.txt` (the workflows add
-  it from the next build on); the AppImage's GUI was started only on the hidden X11 screen; the dmg has never
-  been opened on a real Mac; `ezjones/orgsidian-releases` still exists and is unused; the old open issues worth
-  keeping are not re-filed (backup in `.superpowers/archive-2026-12-10/`); three deleted ad images are still in
-  public history.
+- **Released:** v0.1.2 (pre-release, 2026-12-12) is published: Windows zip and Linux tarball from
+  `tools/release.sh`, plus the AppImage and dmg, which are built by hand-started GitHub workflows
+  (`linux-appimage`, `macos-build`), downloaded and attached with `gh release upload`; `SHA256SUMS` lists all four.
+  The site shows it. v0.1.0 and v0.1.1 stay up.
+- **AppImage catalog:** a bot proposed the app (AppImage/appimage.github.io#13426). v0.1.1 failed their test
+  (`libxkbcommon-x11` missing; then a black window on Ubuntu 22.04 with no GPU); v0.1.2 fixes both and `/retest`
+  was asked for.
+- **Not done:** the tarball has the same two Linux problems (only the AppImage carries the fix); the bundled
+  libxkbcommon logs a few Compose errors on newer distros; the dmg has never been opened on a real Mac;
+  `ezjones/orgsidian-releases` still exists and is unused; the old open issues worth keeping are not re-filed
+  (backup in `.superpowers/archive-2026-12-10/`); three deleted ad images are still in public history.
 - **Old unmerged worktrees** (old history, local only): `inline-images`, `plan8-motion`, `plan9-views`,
   `quality-gates`. To continue one, re-apply its diff on the new main; never push the old branch.
 - **Standing user rules:** loops never stop for checks; merge + push once the gate passes; clean up worktrees and
