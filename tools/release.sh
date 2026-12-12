@@ -22,6 +22,9 @@ PUBLIC="${RELEASE_REPO:-ezjones/org-mode-zero}"
 NAME=orgzero
 tag="v$v"
 root=$(git rev-parse --show-toplevel); cd "$root"
+# One build folder for the build and the pack. Left to itself the cargo shim names it after the checkout's folder,
+# and the pack would then take whatever older binaries (a gate's, with build-machine paths) sat in the other one.
+export CARGO_TARGET_DIR="${CARGO_TARGET_DIR:-$HOME/.cache/emacsnext/target}"
 notes="docs/releases/$tag.md"
 
 [[ $(git branch --show-current) == main ]] || die "not on main"
@@ -34,7 +37,7 @@ cv=$(sed -n 's/^version = "\(.*\)"/\1/p' crates/en-app/Cargo.toml | head -1)
 [[ $cv == "$v" ]] || die "crates/en-app/Cargo.toml says $cv, not $v"
 git rev-parse -q --verify "refs/tags/$tag" >/dev/null && die "tag $tag already exists"
 
-dist="${CARGO_TARGET_DIR:-$HOME/.cache/emacsnext/target}/dist/$tag"
+dist="$CARGO_TARGET_DIR/dist/$tag"
 rm -rf "$dist"; mkdir -p "$dist"
 
 # No personal paths in what ships: rustc writes the build machine's paths (cargo registry, target folder) into panic
@@ -43,7 +46,7 @@ rm -rf "$dist"; mkdir -p "$dist"
 echo "==> Linux build"
 RUSTFLAGS="${RUSTFLAGS:+$RUSTFLAGS }--remap-path-prefix=$HOME=/build" \
   PATH="$root/tools/cargo-shim:$PATH" cargo build --release -p en-app -p en-cli
-ltgt="${CARGO_TARGET_DIR:-$HOME/.cache/emacsnext/target}/release"
+ltgt="$CARGO_TARGET_DIR/release"
 
 echo "==> Windows build"
 tools/run-windows.sh --build
